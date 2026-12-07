@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10251e">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Fahri Workout Tracker</title>
+<style>
+:root{--bg:#0b1512;--panel:#14231e;--panel2:#1b3028;--green:#9ad7ad;--muted:#a9bbb1;--line:#2b4439;--white:#f2f7f3}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#10251e,#09110f 60%);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
+main{max-width:680px;margin:auto;padding:18px 0 36px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.eyebrow{color:var(--green);font-size:12px;letter-spacing:1.5px;font-weight:700}.title{font-size:25px;font-weight:800;margin:4px 0}.sub{color:var(--muted);font-size:13px}.pill{background:#203b30;color:var(--green);border:1px solid #315443;padding:7px 10px;border-radius:20px;font-size:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 8px 22px #0002}.row{display:flex;justify-content:space-between;gap:12px;align-items:center}.section{font-size:17px;font-weight:750;margin:0 0 12px}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.day{border:1px solid var(--line);background:#101d18;color:var(--muted);border-radius:12px;padding:10px 2px;text-align:center;font-size:12px}.day b{display:block;font-size:14px;color:var(--white);margin-bottom:3px}.day.active{background:#234635;border-color:var(--green);color:var(--green)}.bar{height:8px;background:#263a31;border-radius:20px;overflow:hidden;margin:10px 0}.bar>i{display:block;height:100%;width:0;background:var(--green);border-radius:20px;transition:width .2s}.exercise{padding:12px 0;border-top:1px solid var(--line)}.exercise:first-child{border-top:0}.exercise h3{font-size:15px;margin:0 0 4px}.meta{font-size:12px;color:var(--muted)}.sets{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.set{display:flex;align-items:center;gap:5px;background:#20352c;border:1px solid #355343;border-radius:10px;padding:7px 9px;font-size:12px;color:#d9e9df}.set input{accent-color:#9ad7ad;width:16px;height:16px}.btn{border:1px solid #426451;background:#234635;color:#eaf7ed;padding:10px 13px;border-radius:11px;font-weight:650}.btn.secondary{background:#14231e;color:var(--muted)}.field{width:100%;background:#0e1b16;color:var(--white);border:1px solid var(--line);padding:11px;border-radius:10px;margin:6px 0 10px;font:inherit}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.small{font-size:12px;color:var(--muted)}.stat{font-size:23px;font-weight:800;color:var(--green)}.footer{text-align:center;color:#789184;font-size:11px;margin:22px 0}.level-hero{background:linear-gradient(135deg,#1c3c2d,#12251d);border:1px solid #456b52;border-radius:16px;padding:15px;margin-top:12px}.level-num{font-size:29px;font-weight:900;color:var(--green)}.xp-badge{border:1px solid #52735c;color:#c9f0d2;background:#1c3829;border-radius:20px;padding:6px 10px;font-size:12px;font-weight:700}.level-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}.level-item{background:#102019;border:1px solid var(--line);padding:9px;border-radius:11px;font-size:12px}.level-item.current{border-color:var(--green);background:#1d3a2a}
+</style>
+</head>
+<body><main>
+<header class="top"><div><div class="eyebrow">TRAIN • TRACK • IMPROVE</div><div class="title">Fahri Workout</div><div class="sub">Latihan konsisten, progres bertahap.</div></div><div class="pill">DARK GREEN</div></header>
+<section class="card">
+ <div class="row"><h2 class="section">Level & XP</h2><span class="xp-badge" id="rankBadge">🌱 Beginner</span></div>
+ <div class="level-hero"><div class="row"><div><div class="small">LEVEL KAMU</div><div class="level-num" id="levelNumber">LEVEL 1</div><div id="levelName"><b>Beginner 🌱</b></div></div><div style="text-align:right"><div class="small">TOTAL XP</div><div class="level-num" id="totalXP">0</div><div class="small">XP terkumpul</div></div></div>
+ <div class="bar"><i id="xpBar"></i></div><div class="row"><span class="small" id="xpProgress">0 / 100 XP ke level berikutnya</span><span class="small" id="xpPercent">0%</span></div></div>
+ <h3 class="section" style="margin-top:16px">Daftar level</h3><div class="level-list" id="levelList"></div>
+ <p class="small" style="margin-bottom:0">Dapatkan 5 XP untuk setiap set yang diselesaikan dan bonus 20 XP saat seluruh latihan harian selesai. XP tidak bisa didapat berulang dari checklist yang sama.</p>
+</section>
+<section class="card">
+ <div class="row"><h2 class="section">Jadwal mingguan</h2><span class="small" id="weekLabel">Minggu ini</span></div>
+ <div class="days" id="days"></div>
+ <div class="bar"><i id="dayBar"></i></div><div class="row"><span class="small" id="dayProgress">0 dari 0 set selesai</span><span class="stat" id="dayPercent">0%</span></div>
+</section>
+<section class="card">
+ <div class="row"><h2 class="section" id="workoutTitle">Pilih hari latihan</h2><button class="btn secondary" id="resetDay">Reset hari</button></div>
+ <div class="small" id="workoutNote">Pilih hari di atas untuk melihat latihan.</div>
+ <div id="exerciseList"></div>
+</section>
+<section class="card">
+ <h2 class="section">Catatan latihan</h2>
+ <textarea id="notes" class="field" rows="3" placeholder="Contoh: repetisi terasa lebih ringan, teknik perlu diperbaiki..."></textarea>
+ <div class="small">Catatan tersimpan otomatis di perangkat ini.</div>
+</section>
+<section class="card">
+ <h2 class="section">Pantau lingkar lengan</h2>
+ <div class="grid2"><label class="small">Lengan kanan (cm)<input class="field" id="right" type="number" step="0.1" inputmode="decimal" placeholder="27.5"></label><label class="small">Lengan kiri (cm)<input class="field" id="left" type="number" step="0.1" inputmode="decimal" placeholder="27"></label></div>
+ <button class="btn" id="saveMeasure">Simpan pengukuran</button><div id="measureHistory" class="small" style="margin-top:12px"></div>
+ <p class="small">Ukur setiap 4 minggu, dalam kondisi rileks dan pada titik yang sama.</p>
+</section>
+<section class="card">
+ <h2 class="section">Ringkasan minggu ini</h2><div class="row"><div><div class="stat" id="weeklySets">0</div><div class="small">set selesai</div></div><div><div class="stat" id="weeklyDays">0/5</div><div class="small">hari latihan</div></div></div>
+</section>
+<div class="footer">Data disimpan di browser HP ini. Jangan hapus data situs jika ingin mempertahankan progres.</div>
+</main>
+<script>
+const plan={
+ Senin:{name:"Biceps + Triceps",note:"Fokus lengan. Jaga gerakan terkontrol.",ex:[["Alternating bicep curl","3 × 10–15",3],["Hammer curl","3 × 10–12",3],["Concentration curl","2 × 10–12",2],["Overhead tricep extension","3 × 8–12",3],["Close-grip push-up","2 × 8–12",2]]},
+ Selasa:{name:"Chest + Back",note:"Gerakan stabil dan jaga punggung tetap netral.",ex:[["Dumbbell floor press","3 × 8–12",3],["Push-up parallette","2 × 10–15",2],["One-arm dumbbell row","3 × 10–15",3],["Dumbbell reverse fly","2 × 12–15",2]]},
+ Rabu:{name:"Legs + Core",note:"Hentikan gerakan jika menimbulkan nyeri.",ex:[["Goblet squat","3 × 10–15",3],["Romanian deadlift","3 × 10–12",3],["Calf raise","3 × 15–20",3],["Plank","3 × 30–45 detik",3]]},
+ Kamis:{name:"Istirahat",note:"Pemulihan juga bagian dari latihan.",ex:[]},
+ Jumat:{name:"Arms + Forearm",note:"Jangan memaksakan repetisi jika teknik mulai rusak.",ex:[["Hammer curl","3 × 10–12",3],["Reverse curl","2 × 12–15",2],["Bicep curl","2 × 10–15",2],["Overhead tricep extension","3 × 8–12",3],["Wrist curl","2 × 15–20",2],["Reverse wrist curl","2 × 12–15",2]]},
+ Sabtu:{name:"Upper Body + Arms",note:"Sisakan sekitar 1–3 repetisi sebelum batas kemampuan.",ex:[["Dumbbell shoulder press","3 × 8–12",3],["One-arm dumbbell row","3 × 10–12",3],["Push-up","2 × 10–15",2],["Concentration curl","2 × 10–12",2],["Tricep extension","2 × 10–12",2]]},
+ Minggu:{name:"Istirahat",note:"Tidur cukup dan makan teratur untuk mendukung pemulihan.",ex:[]}
+};
+const keys=Object.keys(plan);let day=keys[(new Date().getDay()+6)%7];
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+let done=get("fwt_done",{}), notes=get("fwt_notes",{}), measures=get("fwt_measures",[]), xp=get("fwt_xp",0), xpClaims=get("fwt_xp_claims",{});
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem('fwt_done',JSON.stringify(done));localStorage.setItem('fwt_notes',JSON.stringify(notes));localStorage.setItem('fwt_xp',String(xp));localStorage.setItem('fwt_xp_claims',JSON.stringify(xpClaims));}
+const levels=[{n:1,name:'Beginner',icon:'🌱',min:0,next:100},{n:2,name:'Rookie',icon:'🥉',min:100,next:250},{n:3,name:'Apprentice',icon:'🥈',min:250,next:450},{n:4,name:'Intermediate',icon:'🥇',min:450,next:700},{n:5,name:'Advanced',icon:'🔥',min:700,next:1000},{n:6,name:'Elite',icon:'⚡',min:1000,next:1500},{n:7,name:'Master',icon:'👑',min:1500,next:null}];
+function awardXP(amount,key){if(xpClaims[key])return;xpClaims[key]=true;xp+=amount;save();renderXP()}
+function renderXP(){let lv=levels[0];for(const x of levels)if(xp>=x.min)lv=x;let pct=lv.next?Math.min(100,Math.round((xp-lv.min)/(lv.next-lv.min)*100)):100;document.getElementById('levelNumber').textContent='LEVEL '+lv.n;document.getElementById('levelName').textContent=lv.name+' '+lv.icon;document.getElementById('rankBadge').textContent=lv.icon+' '+lv.name;document.getElementById('totalXP').textContent=xp.toLocaleString('id-ID');document.getElementById('xpBar').style.width=pct+'%';document.getElementById('xpProgress').textContent=lv.next?(xp-lv.min)+' / '+(lv.next-lv.min)+' XP menuju level '+(lv.n+1):'Level tertinggi tercapai';document.getElementById('xpPercent').textContent=pct+'%';document.getElementById('levelList').innerHTML=levels.map(x=>`<div class="level-item ${x.n===lv.n?'current':''}">${x.icon} <b>Level ${x.n}</b><br>${x.name}<br><span class="small">${x.min.toLocaleString('id-ID')} XP${x.next?' - '+(x.next-1).toLocaleString('id-ID')+' XP':'+'}</span></div>`).join('')}
+function renderDays(){$("days").innerHTML=keys.map(d=>`<button class="day ${d===day?"active":""}" data-day="${d}"><b>${d.slice(0,3)}</b>${plan[d].ex.length? "Latihan": "Rest"}</button>`).join("");document.querySelectorAll(".day").forEach(b=>b.onclick=()=>{day=b.dataset.day;render()})}
+function render(){
+ renderDays();let p=plan[day];$("workoutTitle").textContent=day+" • "+p.name;$("workoutNote").textContent=p.note;$("notes").value=notes[day]||"";
+ $("exerciseList").innerHTML=p.ex.length?p.ex.map((e,i)=>`<div class="exercise"><h3>${e[0]}</h3><div class="meta">${e[1]}</div><div class="sets">${Array.from({length:e[2]},(_,s)=>`<label class="set"><input type="checkbox" data-key="${day}-${i}-${s}" ${done[day+"-"+i+"-"+s]?"checked":""}> Set ${s+1}</label>`).join("")}</div></div>`).join(""):'<p class="small">Tidak ada latihan terjadwal. Gunakan hari ini untuk pemulihan.</p>';
+ document.querySelectorAll('[data-key]').forEach(c=>c.onchange=()=>{done[c.dataset.key]=c.checked;if(c.checked)awardXP(5,'set-'+c.dataset.key);save();let total=plan[day].ex.reduce((a,e)=>a+e[2],0),count=Object.keys(done).filter(k=>k.startsWith(day+'-')&&done[k]).length;if(total&&count===total)awardXP(20,'day-'+day);updateProgress()});updateProgress();renderMeasures();renderWeekly();renderXP();
+}
+function updateProgress(){let total=plan[day].ex.reduce((a,e)=>a+e[2],0),count=Object.keys(done).filter(k=>k.startsWith(day+"-")&&done[k]).length,pct=total?Math.round(count/total*100):0;$("dayBar").style.width=pct+"%";$("dayProgress").textContent=`${count} dari ${total} set selesai`;$("dayPercent").textContent=pct+"%"}
+function renderWeekly(){let total=Object.values(done).filter(Boolean).length;let days=keys.filter(d=>plan[d].ex.length&&plan[d].ex.every((e,i)=>Array.from({length:e[2]},(_,s)=>done[d+"-"+i+"-"+s]).every(Boolean))).length;$("weeklySets").textContent=total;$("weeklyDays").textContent=days+"/5"}
+$("notes").oninput=()=>{notes[day]=$("notes").value;save()};
+$("resetDay").onclick=()=>{if(confirm("Hapus checklist untuk hari "+day+"?")){Object.keys(done).filter(k=>k.startsWith(day+"-")).forEach(k=>delete done[k]);save();render()}};
+$("saveMeasure").onclick=()=>{let r=parseFloat($("right").value),l=parseFloat($("left").value);if(!(r>0&&l>0)){alert("Isi ukuran kanan dan kiri dengan angka yang valid.");return}measures.unshift({date:new Date().toLocaleDateString("id-ID"),r,l});localStorage.setItem("fwt_measures",JSON.stringify(measures));$("right").value="";$("left").value="";renderMeasures()};
+function renderMeasures(){$("measureHistory").innerHTML=measures.length?measures.slice(0,8).map(m=>`<div style="padding:8px 0;border-top:1px solid #2b4439">${m.date} — kanan ${m.r} cm • kiri ${m.l} cm</div>`).join(""):"Belum ada pengukuran tersimpan."}
+render();renderXP();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script></body></html>
